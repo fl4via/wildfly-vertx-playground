@@ -29,7 +29,7 @@
         <jbossas.ts.dir>${jbossas.ts.integ.dir}/..</jbossas.ts.dir>
         <jbossas.project.dir>${jbossas.ts.dir}/..</jbossas.project.dir>
 
-        <test.legacy.version.io.netty>4.0.19.Final</test.legacy.version.io.netty>
+        <test.legacy.version.io.netty>4.0.56.Final</test.legacy.version.io.netty>
         <test.legacy.version.jakarta.enterprise>2.0.2</test.legacy.version.jakarta.enterprise>
         <test.legacy.version.jakarta.inject.jakarta.inject-api>1.0.5</test.legacy.version.jakarta.inject.jakarta.inject-api>
         <test.legacy.version.org.jboss.spec.javax.jms.jboss-jms-api_2.0_spec>2.0.0.Final</test.legacy.version.org.jboss.spec.javax.jms.jboss-jms-api_2.0_spec>
