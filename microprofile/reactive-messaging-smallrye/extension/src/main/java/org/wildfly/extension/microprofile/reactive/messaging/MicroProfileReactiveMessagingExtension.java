@@ -8,7 +8,6 @@ package org.wildfly.extension.microprofile.reactive.messaging;
 
 import static org.jboss.as.controller.descriptions.ModelDescriptionConstants.SUBSYSTEM;
 
-import io.vertx.core.logging.LoggerFactory;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -67,7 +66,7 @@ public class MicroProfileReactiveMessagingExtension implements Extension {
             try {
                 loader.loadModule("io.vertx.core");
                 //noinspection deprecation
-                LoggerFactory.initialise();
+                //LoggerFactory.initialise();
             } catch (ModuleLoadException e) {
                 // The vert.x module is not there so don't do anything
             }
