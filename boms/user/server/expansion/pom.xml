@@ -34,7 +34,12 @@
                     <configuration>
                         <!-- bom builder plugin config common to all Server Expansion BOMs -->
                         <includeDependencies combine.children="append">
-                                <!-- Import MicroProfile APIs -->
+                            <!-- Include protobuf-java as a top-level BOM item -->
+                            <dependency>
+                                <groupId>com.google.protobuf</groupId>
+                                <artifactId>protobuf-java</artifactId>
+                            </dependency>
+                            <!-- Import MicroProfile APIs -->
                                 <dependency>
                                     <groupId>org.eclipse.microprofile.config</groupId>
                                     <artifactId>microprofile-config-api</artifactId>
