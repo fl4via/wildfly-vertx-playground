@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-vertx-parent</artifactId>
+        <!--
+        Maintain separation between the artifact id and the version to help prevent
+        merge conflicts between commits changing the GA and those changing the V.
+        -->
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wildfly-vertx-runtime</artifactId>
+    <name>WildFly: Vert.x - Runtime</name>
+    <description>VertX runtime code (minimal WildFly dependencies, mostly pure VertX)</description>
+
+    <dependencies>
+        <!-- VertX Core -->
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-core</artifactId>
+        </dependency>
+
+        <!-- Netty (VertX dependency) -->
+        <dependency>
+            <groupId>io.netty</groupId>
+            <artifactId>netty-codec-haproxy</artifactId>
+        </dependency>
+
+        <!-- Jackson for JSON -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- SmallRye Common -->
+        <dependency>
+            <groupId>io.smallrye.common</groupId>
+            <artifactId>smallrye-common-annotation</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.smallrye.common</groupId>
+            <artifactId>smallrye-common-vertx-context</artifactId>
+        </dependency>
+
+        <!-- Mutiny VertX -->
+        <dependency>
+            <groupId>io.smallrye.reactive</groupId>
+            <artifactId>smallrye-mutiny-vertx-core</artifactId>
+        </dependency>
+
+        <!-- MDC Provider -->
+        <dependency>
+            <groupId>org.wildfly</groupId>
+            <artifactId>wildfly-vertx-latebound-mdc-provider</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+        <!-- CDI API (Jakarta) -->
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Jakarta Interceptor API -->
+        <dependency>
+            <groupId>jakarta.interceptor</groupId>
+            <artifactId>jakarta.interceptor-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+        </dependency>
+
+        <!-- JBoss Threads for context handling -->
+        <dependency>
+            <groupId>org.jboss.threads</groupId>
+            <artifactId>jboss-threads</artifactId>
+        </dependency>
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- Exclude Quarkus-specific files for POC -->
+                    <!-- We'll keep only the essential VertX runtime code -->
+                    <excludes>
+                        <!-- Exclude entire runtime package - has too many Quarkus dependencies -->
+                        <!-- Total: 20 files -->
+                        <!-- Base package (6 files): Event bus (EventConsumerInfo, EventConsumerInvoker, VertxEventBusConsumerRecorder),
+                             Arc/CDI (VertxCurrentContextFactory, VertxNonBlockingProvider, VertxProducer) -->
+                        <!-- jackson/ subdirectory (14 files): All Jackson serializers for VertX types -->
+                        <exclude>**/org/wildfly/vertx/runtime/**</exclude>
+
+                        <!-- Exclude core runtime subpackages with Quarkus deps -->
+                        <!-- POC: Keep NativeTransportMode and NativeTransportType, exclude the rest -->
+                        <exclude>**/org/wildfly/vertx/core/runtime/config/VertxConfiguration.java</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/config/VertxBuildTimeConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/config/AddressResolverConfiguration.java</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/config/*Configuration.java</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/context/**</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/security/**</exclude>
+                        <exclude>**/org/wildfly/vertx/core/runtime/graal/**</exclude>
+
+                        <!-- Exclude specific core runtime files -->
+                        <exclude>**/VertxHotReplacementSetup.java</exclude>
+                        <exclude>**/DevModeExecutorService.java</exclude>
+                        <!-- POC: QuarkusExecutorFactory restored and adapted -->
+                        <!-- <exclude>**/QuarkusExecutorFactory.java</exclude> -->
+                        <exclude>**/VertxTimerAwareScheduledExecutorService.java</exclude>
+                        <!-- POC: VertxCoreRecorder restored and adapted -->
+                        <!-- <exclude>**/VertxCoreRecorder.java</exclude> -->
+                        <exclude>**/SSLConfigHelper.java</exclude>
+                        <!-- POC: VertxMDC restored and adapted -->
+                        <!-- <exclude>**/VertxMDC.java</exclude> -->
+                        <exclude>**/ContextLocalsVertxServiceProvider.java</exclude>
+
+                        <!-- Exclude VertxContextSupport - has Quarkus Arc dependencies -->
+                        <exclude>**/org/wildfly/vertx/VertxContextSupport.java</exclude>
+
+                        <!-- Exclude VertxOptionsCustomizer - only used by excluded Quarkus processors -->
+                        <exclude>**/org/wildfly/vertx/VertxOptionsCustomizer.java</exclude>
+
+                        <!-- Exclude BufferOutputStream - only used by Quarkus application features (health, telemetry) -->
+                        <exclude>**/BufferOutputStream.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
