@@ -1654,10 +1654,7 @@
                 <module>weld</module>
                 <module>transactions</module>
                 <module>undertow</module>
-                <!-- <module>vertx</module>
-                <module>vertx-http</module>
-                <module>vertx-graphql</module>
-                <module>undertow-vertx</module> -->
+                <module>vertx</module>
                 <module>webservices</module>
                 <module>web-common</module>
                 <module>xts</module>

@@ -23,7 +23,17 @@
 
     <artifactId>wildfly-vertx-parent</artifactId>
     <packaging>pom</packaging>
-    <name>WildFly: Vert.x</name>
+    <name>WildFly: Vert.x Parent</name>
+    <description>WildFly Vert.x integration parent</description>
+
+    <modules>
+        <!-- POC: deployment-spi excluded - only used by excluded Quarkus processors -->
+        <!-- <module>deployment-spi</module> -->
+        <module>runtime</module>
+        <module>extension</module>
+        <module>latebound-mdc-provider</module>
+        <module>subsystem</module>
+    </modules>
 
     <dependencyManagement>
         <dependencies>
@@ -41,10 +51,60 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+
+            <!-- Import WildFly EE BOM for WildFly Core dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-ee-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Import WildFly Test BOM for test dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-test-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- VertX BOM -->
+            <dependency>
+                <groupId>io.vertx</groupId>
+                <artifactId>vertx-stack-depchain</artifactId>
+                <version>${version.io.vertx.vertx}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- SmallRye Mutiny VertX -->
+            <dependency>
+                <groupId>io.smallrye.reactive</groupId>
+                <artifactId>smallrye-mutiny-vertx-core</artifactId>
+                <version>${version.io.smallrye.smallrye-mutiny-vertx}</version>
+            </dependency>
+
+            <!-- JBoss Logmanager -->
+            <dependency>
+                <groupId>org.jboss.logmanager</groupId>
+                <artifactId>jboss-logmanager</artifactId>
+                <version>3.0.4.Final</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
-    <modules>
-        <module>subsystem</module>
-    </modules>
+    <build>
+        <plugins>
+            <!-- Override checkstyle suppressions location for nested modules -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <configuration>
+                    <suppressionsLocation>${maven.multiModuleProjectDirectory}/checkstyle-suppressions.xml</suppressionsLocation>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>
