@@ -21,6 +21,7 @@
     <artifactId>wildfly-vertx</artifactId>
     <name>WildFly: Vert.x - Extension</name>
     <description>WildFly Vert.x subsystem extension</description>
+    <packaging>jar</packaging>
 
     <dependencies>
         <!-- WildFly Core -->
@@ -57,11 +58,15 @@
         </dependency>
 
         <!-- VertX Deployment SPI -->
+        <!-- POC: Commented out - only used by excluded Quarkus processors -->
+        <!-- Will be enabled in the future when we implement deployment processors -->
+        <!--
         <dependency>
             <groupId>org.wildfly</groupId>
             <artifactId>wildfly-vertx-deployment-spi</artifactId>
             <version>${project.version}</version>
         </dependency>
+        -->
 
         <!-- VertX Core -->
         <dependency>
@@ -148,6 +153,10 @@
                         <exclude>**/deployment/VertxBuildConfig.java</exclude>
                         <exclude>**/deployment/VertxConstants.java</exclude>
                     </excludes>
+                    <!-- Exclude all test files - they use Quarkus test framework -->
+                    <testExcludes>
+                        <exclude>**/*</exclude>
+                    </testExcludes>
                 </configuration>
             </plugin>
         </plugins>

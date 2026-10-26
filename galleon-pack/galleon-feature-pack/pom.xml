@@ -295,6 +295,23 @@
             <scope>provided</scope>
         </dependency>
 
+        <!-- Vert.x Extension - needed for feature spec generation -->
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-vertx</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-vertx-runtime</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-vertx-latebound-mdc-provider</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
     </dependencies>
 
     <profiles>

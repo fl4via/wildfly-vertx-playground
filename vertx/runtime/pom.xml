@@ -21,12 +21,19 @@
     <artifactId>wildfly-vertx-runtime</artifactId>
     <name>WildFly: Vert.x - Runtime</name>
     <description>VertX runtime code (minimal WildFly dependencies, mostly pure VertX)</description>
+    <packaging>jar</packaging>
 
     <dependencies>
         <!-- VertX Core -->
         <dependency>
             <groupId>io.vertx</groupId>
             <artifactId>vertx-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-core-logging</artifactId>
+            <!-- <version>${version.io.vertx.vertx}</version> -->
         </dependency>
 
         <!-- Netty (VertX dependency) -->
@@ -156,6 +163,10 @@
                         <!-- Exclude BufferOutputStream - only used by Quarkus application features (health, telemetry) -->
                         <exclude>**/BufferOutputStream.java</exclude>
                     </excludes>
+                    <!-- Exclude all test files - they use Quarkus test framework -->
+                    <testExcludes>
+                        <exclude>**/*</exclude>
+                    </testExcludes>
                 </configuration>
             </plugin>
         </plugins>

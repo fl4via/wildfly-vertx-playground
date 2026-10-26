@@ -20,19 +20,19 @@ import org.jboss.msc.service.ServiceController;
  */
 public class VertxSubsystemAdd extends AbstractBoottimeAddStepHandler {
 
-    public static final VertxSubsystemAdd INSTANCE = new VertxSubsystemAdd();
-
     private static final Logger log = Logger.getLogger(VertxSubsystemAdd.class);
 
-    private VertxSubsystemAdd() {
-        super(VertxSubsystemDefinition.INSTANCE.getAttributes());
+    VertxSubsystemAdd() {
+        super(VertxSubsystemDefinition.ATTRIBUTES);
     }
+
+    static final VertxSubsystemAdd INSTANCE = new VertxSubsystemAdd();
 
     @Override
     protected void performBoottime(OperationContext context, ModelNode operation, ModelNode model)
             throws OperationFailedException {
 
-        log.info("Activating VertX subsystem");
+        log.info("Activating Vert.x Subsystem");
 
         // Read configuration from the model
         boolean preferNativeTransport = VertxSubsystemDefinition.PREFER_NATIVE_TRANSPORT.resolveModelAttribute(context, model).asBoolean();
@@ -79,6 +79,6 @@ public class VertxSubsystemAdd extends AbstractBoottimeAddStepHandler {
             }
         }, OperationContext.Stage.RUNTIME);
 
-        log.info("VertX subsystem activated successfully");
+        log.info("Vert.x Subsystem activated");
     }
 }

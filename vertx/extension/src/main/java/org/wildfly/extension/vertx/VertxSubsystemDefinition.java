@@ -23,8 +23,6 @@ import java.util.Collection;
  */
 public class VertxSubsystemDefinition extends PersistentResourceDefinition {
 
-    public static final VertxSubsystemDefinition INSTANCE = new VertxSubsystemDefinition();
-
     static final SimpleAttributeDefinition PREFER_NATIVE_TRANSPORT =
             new SimpleAttributeDefinitionBuilder("prefer-native-transport", ModelType.BOOLEAN)
                     .setDefaultValue(ModelNode.FALSE)
@@ -83,7 +81,7 @@ public class VertxSubsystemDefinition extends PersistentResourceDefinition {
                     .setRestartAllServices()
                     .build();
 
-    private static final AttributeDefinition[] ATTRIBUTES = {
+    static final AttributeDefinition[] ATTRIBUTES = {
             PREFER_NATIVE_TRANSPORT,
             EVENT_LOOPS_POOL_SIZE,
             WORKER_POOL_SIZE,
@@ -92,6 +90,8 @@ public class VertxSubsystemDefinition extends PersistentResourceDefinition {
             CLUSTER_HOST,
             CLUSTER_PORT
     };
+
+    public static final VertxSubsystemDefinition INSTANCE = new VertxSubsystemDefinition();
 
     private VertxSubsystemDefinition() {
         super(new Parameters(

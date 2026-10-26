@@ -69,8 +69,6 @@ import io.vertx.core.transport.Transport;
 // POC: Removed @Recorder annotation
 public class VertxCoreRecorder {
 
-    private static final String LOGGER_FACTORY_NAME_SYS_PROP = "vertx.logger-delegate-factory-class-name";
-
     static {
         System.setProperty("vertx.disableTCCL", "true");
     }
@@ -899,13 +897,6 @@ public class VertxCoreRecorder {
 
     }
     */
-
-    public void configureQuarkusLoggerFactory() {
-        String loggerClassName = System.getProperty(LOGGER_FACTORY_NAME_SYS_PROP);
-        if (loggerClassName == null) {
-            System.setProperty(LOGGER_FACTORY_NAME_SYS_PROP, VertxLogDelegateFactory.class.getName());
-        }
-    }
 
     static class VertxSupplier implements Supplier<Vertx> {
         final VertxLaunchMode launchMode;
