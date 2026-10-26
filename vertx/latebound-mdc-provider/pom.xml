@@ -21,6 +21,7 @@
     <artifactId>wildfly-vertx-latebound-mdc-provider</artifactId>
     <name>WildFly: Vert.x - Late Bound MDC Provider</name>
     <description>VertX Late Bound MDC Provider for JBoss LogManager</description>
+    <packaging>jar</packaging>
 
     <dependencies>
         <dependency>

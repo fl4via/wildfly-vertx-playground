@@ -17,6 +17,11 @@ import org.jboss.msc.service.StopContext;
  * MSC Service that manages the Vertx instance lifecycle.
  * This service creates and configures a Vertx instance based on subsystem configuration.
  *
+ * POC Notes: Based on io.quarkus.vertx.core.runtime.VertxCoreRecorder
+ * VertX 5.x uses SLF4J for logging (not the old VertxLogDelegateFactory pattern).
+ * WildFly's SLF4J is already configured to use JBoss LogManager, so no additional
+ * logging configuration is needed.
+ *
  * @author Flavia Rainone
  */
 public class VertxService implements Service<Vertx> {
@@ -24,6 +29,12 @@ public class VertxService implements Service<Vertx> {
     public static final ServiceName SERVICE_NAME = ServiceName.of("wildfly", "vertx", "core");
 
     private static final Logger log = Logger.getLogger(VertxService.class);
+
+    static {
+        // Disable Thread Context ClassLoader checks in VertX
+        // This matches what Quarkus does in VertxCoreRecorder static initializer
+        System.setProperty("vertx.disableTCCL", "true");
+    }
 
     private final VertxConfiguration configuration;
     private volatile Vertx vertx;
@@ -34,7 +45,7 @@ public class VertxService implements Service<Vertx> {
 
     @Override
     public void start(StartContext context) throws StartException {
-        log.info("Starting VertX service");
+        log.info("Starting Vert.x core service");
 
         try {
             VertxOptions options = new VertxOptions();
@@ -60,7 +71,10 @@ public class VertxService implements Service<Vertx> {
 
             vertx = Vertx.vertx(options);
 
-            log.info("VertX instance started successfully");
+            log.infof("Vert.x core instance created (event-loops: %d, worker-pool: %d, internal-blocking-pool: %d)",
+                    options.getEventLoopPoolSize(),
+                    options.getWorkerPoolSize(),
+                    options.getInternalBlockingPoolSize());
         } catch (Exception e) {
             throw new StartException("Failed to start VertX instance", e);
         }
@@ -74,7 +88,7 @@ public class VertxService implements Service<Vertx> {
             try {
                 // Close VertX instance synchronously
                 vertx.close().toCompletionStage().toCompletableFuture().join();
-                log.info("VertX instance stopped successfully");
+                log.info("Vert.x core instance stopped");
             } catch (Exception e) {
                 log.error("Error stopping VertX instance", e);
             } finally {

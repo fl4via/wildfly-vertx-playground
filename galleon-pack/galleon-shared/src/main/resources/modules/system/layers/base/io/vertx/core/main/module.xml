@@ -14,6 +14,7 @@
         <artifact name="${io.vertx:vertx-core}"/>
     </resources>
     <dependencies>
+        <module name="io.vertx.core.logging" export="true"/>
         <module name="com.fasterxml.jackson.core.jackson-core"/>
         <module name="com.fasterxml.jackson.core.jackson-databind"/>
         <module name="io.netty.netty-buffer"/>
@@ -30,7 +31,6 @@
         <module name="io.netty.netty-transport"/>
         <module name="io.netty.netty-transport-native-epoll"/>
         <module name="io.netty.netty-transport-native-kqueue"/>
-        <module name="java.logging"/>
-        <module name="org.slf4j"/>
+        <module name="org.jboss.logging"/>
     </dependencies>
 </module>
