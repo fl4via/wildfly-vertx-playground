@@ -11,7 +11,14 @@
         <!-- This ensures Galleon writes both to standalone.xml by default -->
         <include name="vertx"/>
         <include name="vertx-http"/>
-        <include name="undertow-vertx"/>
+        <!--
+          undertow-vertx is OPT-IN, not default-provisioned: its per-deployment processor runs on
+          every WAR, and the current POC bridge only handles a minimal servlet subset, so it must not
+          be active in the standard WildFly testsuite servers. The 'undertow-vertx' layer + feature
+          group remain available; provision it explicitly to run servlet deployments on the Vert.x
+          transport (e.g. a server built with the undertow-vertx layer, or add the extension/subsystem
+          via CLI). See undertow-vertx/POC-STATUS.md.
+        -->
     </layers>
 
     <!-- To enable: add <layers><include name="vertx"/><include name="vertx-http"/></layers> or use CLI -->
