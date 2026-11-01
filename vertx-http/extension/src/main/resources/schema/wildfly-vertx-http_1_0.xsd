@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:wildfly:vertx-http:1.0"
+           targetNamespace="urn:wildfly:vertx-http:1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0">
+
+    <!-- The Vert.x HTTP subsystem configures a Vert.x-based HTTP server managed by WildFly. -->
+    <xs:element name="subsystem" type="subsystemType"/>
+
+    <xs:complexType name="subsystemType">
+        <xs:annotation>
+            <xs:documentation>
+                Root element for the Vert.x HTTP subsystem. All attributes are optional; when omitted
+                the subsystem applies the default values defined by the management model.
+            </xs:documentation>
+        </xs:annotation>
+        <!-- Attribute types are xs:string to allow both literal values and ${...} expressions. -->
+        <xs:attribute name="port" type="xs:string" use="optional"/>
+        <xs:attribute name="host" type="xs:string" use="optional"/>
+        <xs:attribute name="test-port" type="xs:string" use="optional"/>
+        <xs:attribute name="ssl-port" type="xs:string" use="optional"/>
+        <xs:attribute name="ssl-enabled" type="xs:string" use="optional"/>
+        <xs:attribute name="body-max-size" type="xs:string" use="optional"/>
+        <xs:attribute name="read-timeout" type="xs:string" use="optional"/>
+        <xs:attribute name="enable-compression" type="xs:string" use="optional"/>
+        <xs:attribute name="compression-level" type="xs:string" use="optional"/>
+        <xs:attribute name="proxy-enable-forwarded" type="xs:string" use="optional"/>
+        <xs:attribute name="proxy-allow-x-forwarded" type="xs:string" use="optional"/>
+        <xs:attribute name="cors-enabled" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+</xs:schema>

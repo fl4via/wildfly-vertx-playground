@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<module xmlns="urn:jboss:module:1.9" name="org.wildfly.extension.vertx-http">
+
+    <resources>
+        <!-- Galleon resolves these artifacts from Maven repository -->
+        <artifact name="${org.wildfly:wildfly-vertx-http-extension}"/>
+        <artifact name="${org.wildfly:wildfly-vertx-http-runtime}"/>
+
+        <!-- Bundle Vert.x Web JARs directly (WildFly doesn't have them as standalone modules yet).
+             vertx-auth-common and vertx-bridge-common are vertx-web's non-optional runtime deps
+             (vertx-web's RoutingContext references io.vertx.ext.auth.audit.SecurityAudit). -->
+        <artifact name="${io.vertx:vertx-web}"/>
+        <artifact name="${io.vertx:vertx-web-common}"/>
+        <artifact name="${io.vertx:vertx-auth-common}"/>
+        <artifact name="${io.vertx:vertx-bridge-common}"/>
+    </resources>
+
+    <dependencies>
+        <!-- WildFly Core -->
+        <module name="org.jboss.as.controller"/>
+        <module name="org.jboss.as.server"/>
+        <module name="org.jboss.msc"/>
+        <module name="org.jboss.dmr"/>
+        <module name="org.jboss.staxmapper"/>
+        <module name="org.jboss.modules"/>
+
+        <!-- Core VertX subsystem (required dependency) -->
+        <module name="org.wildfly.extension.vertx" export="true"/>
+
+        <!-- VertX Core (web JARs are bundled in resources above) -->
+        <module name="io.vertx.core"/>
+
+        <!-- Netty modules used directly by the bundled Vert.x Web classes.
+             io.vertx.core does not re-export its Netty deps (unidirectional classloading),
+             so this module must declare the ones vertx-web references:
+             netty-common (io.netty.util.AsciiString), netty-buffer, netty-codec /
+             netty-codec-base (io.netty.handler.codec), netty-codec-http (http + http.cookie). -->
+        <module name="io.netty.netty-common"/>
+        <module name="io.netty.netty-buffer"/>
+        <module name="io.netty.netty-codec"/>
+        <module name="io.netty.netty-codec-base"/>
+        <module name="io.netty.netty-codec-http"/>
+
+        <!-- CDI -->
+        <module name="org.jboss.weld.spi"/>
+        <module name="jakarta.enterprise.api"/>
+        <module name="jakarta.interceptor.api"/>
+
+        <!-- Jandex -->
+        <module name="io.smallrye.jandex"/>
+
+        <!-- Logging -->
+        <module name="org.jboss.logging"/>
+        <module name="org.jboss.logmanager"/>
+
+        <!-- JBoss Threads -->
+        <module name="org.jboss.threads"/>
+    </dependencies>
+</module>

@@ -64,3 +64,8 @@ client/shade/dependency-reduced-pom.xml
 
 # Coding Agent files
 .serena/
+
+# Vert.x POC: Quarkus reference source kept locally for mapping, not committed
+vertx-http/EXCLUDED_FILES/
+vertx-graphql/EXCLUDED_FILES/
+undertow-vertx/EXCLUDED_FILES/

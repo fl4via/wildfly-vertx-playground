@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<layer-spec xmlns="urn:jboss:galleon:layer-spec:2.0" name="vertx-http">
+    <props>
+        <prop name="org.wildfly.rule.class" value="io.vertx.ext.web.*"/>
+        <prop name="org.wildfly.rule.expected-file" value="[/WEB-INF/vertx-http.json,/META-INF/vertx-http.json]"/>
+    </props>
+    <dependencies>
+        <layer name="vertx"/>
+    </dependencies>
+
+    <feature-group name="vertx-http"/>
+
+    <packages>
+        <package name="org.wildfly.extension.vertx-http" />
+    </packages>
+
+</layer-spec>

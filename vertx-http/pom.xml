@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-parent</artifactId>
+        <!--
+        Maintain separation between the artifact id and the version to help prevent
+        merge conflicts between commits changing the GA and those changing the V.
+        -->
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>wildfly-vertx-http-parent</artifactId>
+    <name>WildFly: Vert.x - HTTP - Parent</name>
+    <description>WildFly Vert.x HTTP integration parent</description>
+    <packaging>pom</packaging>
+
+    <modules>
+        <!-- deployment-spi excluded like vertx core - reference only -->
+        <!--<module>deployment-spi</module>-->
+        <module>runtime</module>
+        <module>extension</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Import WildFly EE BOM for WildFly Core dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-ee-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Import WildFly Test BOM for test dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-test-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Vert.x BOM -->
+            <dependency>
+                <groupId>io.vertx</groupId>
+                <artifactId>vertx-stack-depchain</artifactId>
+                <version>${version.io.vertx.vertx}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Core vertx module dependency -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-vertx</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-vertx-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- vertx-http module dependencies (self-references) -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-vertx-http-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- SmallRye Mutiny Vert.x -->
+            <dependency>
+                <groupId>io.smallrye.reactive</groupId>
+                <artifactId>smallrye-mutiny-vertx-web</artifactId>
+                <version>${version.io.smallrye.smallrye-mutiny-vertx}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Override checkstyle suppressions location for nested modules -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <configuration>
+                    <suppressionsLocation>${maven.multiModuleProjectDirectory}/checkstyle-suppressions.xml</suppressionsLocation>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

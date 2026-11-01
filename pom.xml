@@ -1655,6 +1655,8 @@
                 <module>transactions</module>
                 <module>undertow</module>
                 <module>vertx</module>
+                <module>vertx-http</module>
+                <!-- <module>undertow-vertx</module> -->
                 <module>webservices</module>
                 <module>web-common</module>
                 <module>xts</module>

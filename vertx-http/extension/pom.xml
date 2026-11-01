@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-vertx-http-parent</artifactId>
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wildfly-vertx-http-extension</artifactId>
+    <name>WildFly: Vert.x - HTTP - Extension</name>
+    <description>WildFly Vert.x HTTP Extension (subsystem definition and processors)</description>
+
+    <dependencies>
+        <!-- WildFly Core -->
+        <dependency>
+            <groupId>org.wildfly.core</groupId>
+            <artifactId>wildfly-controller</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.wildfly.core</groupId>
+            <artifactId>wildfly-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.msc</groupId>
+            <artifactId>jboss-msc</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss</groupId>
+            <artifactId>jboss-dmr</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss</groupId>
+            <artifactId>staxmapper</artifactId>
+        </dependency>
+
+        <!-- Vert.x HTTP runtime -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>wildfly-vertx-http-runtime</artifactId>
+        </dependency>
+
+        <!-- Vert.x core (dependency) -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>wildfly-vertx-runtime</artifactId>
+        </dependency>
+
+        <!-- Vert.x Web -->
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-web-common</artifactId>
+        </dependency>
+
+        <!-- Jandex for annotation processing -->
+        <dependency>
+            <groupId>io.smallrye</groupId>
+            <artifactId>jandex</artifactId>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging-annotations</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- Quarkus Processors - will convert to WildFly DUPs in the future -->
+                        <exclude>**/VertxHttpProcessor.java</exclude>
+                        <exclude>**/HttpSecurityProcessor.java</exclude>
+                        <exclude>**/ManagementInterfaceSecurityProcessor.java</exclude>
+                        <exclude>**/StaticResourcesProcessor.java</exclude>
+                        <exclude>**/GeneratedStaticResourcesProcessor.java</exclude>
+
+                        <!-- Dev mode - not production HTTP server -->
+                        <exclude>**/devmode/**</exclude>
+
+                        <!-- Security BuildItems - application-level, not HTTP server -->
+                        <exclude>**/HttpAuthMechanismAnnotationBuildItem.java</exclude>
+                        <exclude>**/EagerSecurityInterceptorBindingBuildItem.java</exclude>
+                        <exclude>**/EagerSecurityInterceptorClassesBuildItem.java</exclude>
+                        <exclude>**/EagerSecurityInterceptorMethodsBuildItem.java</exclude>
+                        <exclude>**/SecurityInformationBuildItem.java</exclude>
+
+                        <!-- CSRF - application security feature -->
+                        <exclude>**/CsrfBuilderClassBuildItem.java</exclude>
+
+                        <!-- WebSocket - application-level, not HTTP server -->
+                        <exclude>**/WebsocketSubProtocolsBuildItem.java</exclude>
+
+                        <!-- Management interface - WildFly has its own -->
+                        <exclude>**/ManagementInterfaceFilterBuildItem.java</exclude>
+
+                        <!-- Error pages - Dev mode feature -->
+                        <exclude>**/ErrorPageActionsBuildItem.java</exclude>
+
+                        <!-- Dev UI - Dev mode feature -->
+                        <exclude>**/VertxDevUILogBuildItem.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

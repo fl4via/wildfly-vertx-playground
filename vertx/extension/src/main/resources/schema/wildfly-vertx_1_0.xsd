@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:wildfly:vertx:1.0"
+           targetNamespace="urn:wildfly:vertx:1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0">
+
+    <!-- The Vert.x subsystem configures a Vert.x instance managed by WildFly. -->
+    <xs:element name="subsystem" type="subsystemType"/>
+
+    <xs:complexType name="subsystemType">
+        <xs:annotation>
+            <xs:documentation>
+                Root element for the Vert.x subsystem. All attributes are optional; when omitted
+                the subsystem applies the default values defined by the management model.
+            </xs:documentation>
+        </xs:annotation>
+        <!-- Attribute types are xs:string to allow both literal values and ${...} expressions. -->
+        <xs:attribute name="prefer-native-transport" type="xs:string" use="optional"/>
+        <xs:attribute name="event-loops-pool-size" type="xs:string" use="optional"/>
+        <xs:attribute name="worker-pool-size" type="xs:string" use="optional"/>
+        <xs:attribute name="internal-blocking-pool-size" type="xs:string" use="optional"/>
+        <xs:attribute name="cluster-mode" type="xs:string" use="optional"/>
+        <xs:attribute name="cluster-host" type="xs:string" use="optional"/>
+        <xs:attribute name="cluster-port" type="xs:string" use="optional"/>
+    </xs:complexType>
+
+</xs:schema>

@@ -6,13 +6,14 @@
   -->
 
 <config xmlns="urn:jboss:galleon:config:1.0" model="standalone">
-    <!-- Vert.x layer available for manual inclusion -->
+    <!-- Vert.x layers available for manual inclusion -->
     <layers>
-        <!-- This ensures Galleon writes it to standalone.xml by default -->
+        <!-- This ensures Galleon writes both to standalone.xml by default -->
         <include name="vertx"/>
+        <include name="vertx-http"/>
     </layers>
 
-    <!-- To enable: add <layers><include name="vertx"/></layers> or use CLI -->
+    <!-- To enable: add <layers><include name="vertx"/><include name="vertx-http"/></layers> or use CLI -->
     <packages>
         <package name="product.conf" optional="true"/>
         <package name="org.jboss.as.product" optional="true"/>

@@ -9,6 +9,7 @@ import org.jboss.as.controller.PersistentResourceDefinition;
 import org.jboss.as.controller.ReloadRequiredRemoveStepHandler;
 import org.jboss.as.controller.SimpleAttributeDefinition;
 import org.jboss.as.controller.SimpleAttributeDefinitionBuilder;
+import org.jboss.as.controller.capability.RuntimeCapability;
 import org.jboss.as.controller.operations.validation.IntRangeValidator;
 import org.jboss.dmr.ModelNode;
 import org.jboss.dmr.ModelType;
@@ -22,6 +23,10 @@ import java.util.Collection;
  * @author Flavia Rainone
  */
 public class VertxSubsystemDefinition extends PersistentResourceDefinition {
+
+    static final RuntimeCapability<Void> VERTX_CORE_CAPABILITY =
+            RuntimeCapability.Builder.of("org.wildfly.vertx.core", Void.class)
+                    .build();
 
     static final SimpleAttributeDefinition PREFER_NATIVE_TRANSPORT =
             new SimpleAttributeDefinitionBuilder("prefer-native-transport", ModelType.BOOLEAN)
@@ -99,6 +104,7 @@ public class VertxSubsystemDefinition extends PersistentResourceDefinition {
                 VertxExtension.getResourceDescriptionResolver())
                 .setAddHandler(VertxSubsystemAdd.INSTANCE)
                 .setRemoveHandler(ReloadRequiredRemoveStepHandler.INSTANCE)
+                .setCapabilities(VERTX_CORE_CAPABILITY)
         );
     }
 
