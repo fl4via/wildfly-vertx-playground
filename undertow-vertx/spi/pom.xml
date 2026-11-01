@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-undertow-vertx-parent</artifactId>
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wildfly-undertow-vertx-spi</artifactId>
+    <name>WildFly: Undertow - Vert.x Bridge - SPI</name>
+    <description>SPI (servlet metadata value types) shared across the undertow-vertx bridge</description>
+
+    <dependencies>
+        <!-- Servlet API -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
+
+        <!-- Web deployment metadata (web.xml model) -->
+        <dependency>
+            <groupId>org.jboss.metadata</groupId>
+            <artifactId>jboss-metadata-web</artifactId>
+        </dependency>
+
+        <!-- quarkus-http servlet bridge (io.undertow.* servlet types running on Vert.x) -->
+        <dependency>
+            <groupId>io.quarkus.http</groupId>
+            <artifactId>quarkus-http-servlet</artifactId>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!--
+                        Quarkus BuildStep (native-image + QuarkusClassLoader scanning) that was
+                        copied into the SPI package. Not an SPI type; convert during the deployment
+                        processor phase (and reassess static-resource scope) in the future.
+                        -->
+                        <exclude>**/UndertowStaticResourcesBuildStep.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

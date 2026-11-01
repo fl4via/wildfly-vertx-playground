@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-parent</artifactId>
+        <!--
+        Maintain separation between the artifact id and the version to help prevent
+        merge conflicts between commits changing the GA and those changing the V.
+        -->
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <artifactId>wildfly-undertow-vertx-parent</artifactId>
+    <name>WildFly: Undertow - Vert.x Bridge - Parent</name>
+    <description>WildFly Undertow-VertX bridge parent</description>
+    <packaging>pom</packaging>
+
+    <properties>
+        <!--
+        Version of the quarkus-http Undertow-on-Vert.x fork libraries (io.quarkus.http:*).
+        These provide the io.undertow.httpcore/server classes that run on Vert.x/Netty,
+        distinct from WildFly's XNIO-based Undertow. 6.0.0.Alpha4 targets Netty 4.2 / Vert.x 5,
+        matching this WildFly environment (earlier 999-SNAPSHOT targeted Netty 4.1 / Vert.x 4.5,
+        which double-released ByteBufs under Vert.x 5's new response buffer-ownership semantics).
+        -->
+        <version.io.quarkus.http>6.0.0.Alpha4</version.io.quarkus.http>
+    </properties>
+
+    <modules>
+        <module>spi</module>
+        <module>runtime</module>
+        <module>extension</module>
+    </modules>
+
+    <dependencyManagement>
+        <dependencies>
+            <!-- Import WildFly EE BOM for WildFly Core dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-ee-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Import WildFly Test BOM for test dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-standard-test-bom</artifactId>
+                <version>${project.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Vert.x BOM -->
+            <dependency>
+                <groupId>io.vertx</groupId>
+                <artifactId>vertx-stack-depchain</artifactId>
+                <version>${version.io.vertx.vertx}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+
+            <!-- Core vertx + vertx-http module dependencies -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-vertx-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-vertx-http-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+
+            <!-- quarkus-http Undertow-on-Vert.x fork (bridge libraries) -->
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-core</artifactId>
+                <version>${version.io.quarkus.http}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-servlet</artifactId>
+                <version>${version.io.quarkus.http}</version>
+            </dependency>
+            <dependency>
+                <groupId>io.quarkus.http</groupId>
+                <artifactId>quarkus-http-vertx-backend</artifactId>
+                <version>${version.io.quarkus.http}</version>
+            </dependency>
+
+            <!-- undertow-vertx module self-references -->
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-undertow-vertx-spi</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>${project.groupId}</groupId>
+                <artifactId>wildfly-undertow-vertx-runtime</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <build>
+        <plugins>
+            <!-- Override checkstyle suppressions location for nested modules -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <configuration>
+                    <suppressionsLocation>${maven.multiModuleProjectDirectory}/checkstyle-suppressions.xml</suppressionsLocation>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>

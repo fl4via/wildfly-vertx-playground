@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-undertow-vertx-parent</artifactId>
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wildfly-undertow-vertx-runtime</artifactId>
+    <name>WildFly: Undertow - Vert.x Bridge - Runtime</name>
+    <description>Runtime servlet-container-on-Vert.x logic for the undertow-vertx bridge</description>
+
+    <dependencies>
+        <!-- quarkus-http Undertow-on-Vert.x fork (the bridge core) -->
+        <dependency>
+            <groupId>io.quarkus.http</groupId>
+            <artifactId>quarkus-http-core</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus.http</groupId>
+            <artifactId>quarkus-http-servlet</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.quarkus.http</groupId>
+            <artifactId>quarkus-http-vertx-backend</artifactId>
+        </dependency>
+
+        <!-- Vert.x (via the WildFly vertx modules) -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>wildfly-vertx-http-runtime</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>wildfly-vertx-runtime</artifactId>
+        </dependency>
+
+        <!-- Servlet / annotation / CDI APIs -->
+        <dependency>
+            <groupId>jakarta.servlet</groupId>
+            <artifactId>jakarta.servlet-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.annotation</groupId>
+            <artifactId>jakarta.annotation-api</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+        </dependency>
+
+<!--
+            MicroProfile Context Propagation (needed by ServletThreadContextProvider) is not
+            managed by the WildFly BOMs. Deferred to the runtime conversion phase, where
+            ServletThreadContextProvider will be adapted to WildFly's context propagation.
+        -->
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!--
+                        Deeply Quarkus-coupled runtime classes awaiting conversion. Each group maps
+                        to a WildFly mechanism; excluded for now to establish the compiling bridge core.
+                        -->
+
+                        <!-- Central Recorder - convert to an MSC service in the future -->
+                        <exclude>**/UndertowDeploymentRecorder.java</exclude>
+
+                        <!-- Quarkus Arc (CDI) integration - WildFly uses Weld -->
+                        <exclude>**/HttpSessionContext.java</exclude>
+                        <exclude>**/QuarkusInstanceFactory.java</exclude>
+                        <exclude>**/ServletProducer.java</exclude>
+
+                        <!-- Quarkus Security identity - WildFly uses Elytron -->
+                        <exclude>**/QuarkusAuthMechanism.java</exclude>
+                        <exclude>**/QuarkusIdentityManager.java</exclude>
+                        <exclude>**/QuarkusUndertowAccount.java</exclude>
+                        <exclude>**/ServletHttpSecurityPolicy.java</exclude>
+
+                        <!-- SmallRye Config mapping - convert to subsystem configuration -->
+                        <exclude>**/ServletRuntimeConfig.java</exclude>
+
+                        <!-- MicroProfile Context Propagation - adapt to WildFly context propagation -->
+                        <exclude>**/ServletThreadContextProvider.java</exclude>
+
+                        <!-- Dev mode / native image - out of scope -->
+                        <exclude>**/QuarkusNotFoundServlet.java</exclude>
+                        <exclude>**/QuarkusErrorServlet.java</exclude>
+                        <exclude>**/ServletSecurityInfoSubstitution.java</exclude>
+
+                        <!-- Quarkus @QuarkusTest endpoint-provider support - test infra, out of scope -->
+                        <exclude>**/UndertowTestHttpProvider.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
