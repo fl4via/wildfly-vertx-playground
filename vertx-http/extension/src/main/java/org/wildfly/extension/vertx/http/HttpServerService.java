@@ -52,6 +52,7 @@ public class HttpServerService implements Service<HttpServer> {
 
     private final VertxHttpConfiguration config;
     private volatile java.util.function.Supplier<Vertx> vertxSupplier;
+    private volatile java.util.function.Supplier<Router> routerSupplier;
     private volatile Vertx vertx;
     private volatile Router router;
     private volatile HttpServer httpServer;
@@ -62,6 +63,10 @@ public class HttpServerService implements Service<HttpServer> {
 
     public void setVertxSupplier(java.util.function.Supplier<Vertx> supplier) {
         this.vertxSupplier = supplier;
+    }
+
+    public void setRouterSupplier(java.util.function.Supplier<Router> supplier) {
+        this.routerSupplier = supplier;
     }
 
     @Override
@@ -80,8 +85,14 @@ public class HttpServerService implements Service<HttpServer> {
                 throw new StartException("Vertx supplier returned null");
             }
 
-            // Create router
-            router = Router.router(vertx);
+            // Obtain the shared router from the VertxRouterService dependency
+            if (routerSupplier == null) {
+                throw new StartException("Router supplier not injected");
+            }
+            router = routerSupplier.get();
+            if (router == null) {
+                throw new StartException("Router supplier returned null");
+            }
 
             // Add a simple test route for POC
             router.get("/").handler(routingContext -> routingContext.response()

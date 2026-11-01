@@ -43,6 +43,10 @@ public class VertxHttpSubsystemAdd extends AbstractBoottimeAddStepHandler {
         // Parse configuration from model
         VertxHttpConfiguration config = parseConfiguration(context, model);
 
+        // Install the shared Vert.x Router service (owns the Router used by the HTTP server
+        // and by deployment bridges such as undertow-vertx)
+        installRouterService(context);
+
         // Install HTTP Server Service
         installHttpServerService(context, config);
 
@@ -107,6 +111,22 @@ public class VertxHttpSubsystemAdd extends AbstractBoottimeAddStepHandler {
         );
     }
 
+    private void installRouterService(OperationContext context) {
+        // Add dependency on VertxService
+        ServiceName vertxServiceName = ServiceName.of("wildfly", "vertx", "core");
+
+        VertxRouterService service = new VertxRouterService();
+
+        org.jboss.msc.service.ServiceBuilder<?> builder =
+                context.getServiceTarget().addService(VertxRouterService.ROUTER_SERVICE_NAME, service);
+
+        java.util.function.Supplier<io.vertx.core.Vertx> vertxSupplier = builder.requires(vertxServiceName);
+        service.setVertxSupplier(vertxSupplier);
+
+        builder.setInitialMode(ServiceController.Mode.ACTIVE);
+        builder.install();
+    }
+
     private void installHttpServerService(OperationContext context, VertxHttpConfiguration config) {
         ServiceName serviceName = HttpServerService.SERVICE_NAME;
 
@@ -121,9 +141,13 @@ public class VertxHttpSubsystemAdd extends AbstractBoottimeAddStepHandler {
 
         // requires() returns a Supplier that will block until the dependency is UP
         java.util.function.Supplier<io.vertx.core.Vertx> vertxSupplier = builder.requires(vertxServiceName);
+        // Depend on the shared router service so the Router is created before the server binds it
+        java.util.function.Supplier<io.vertx.ext.web.Router> routerSupplier =
+                builder.requires(VertxRouterService.ROUTER_SERVICE_NAME);
 
-        // Inject the supplier into the service
+        // Inject the suppliers into the service
         service.setVertxSupplier(vertxSupplier);
+        service.setRouterSupplier(routerSupplier);
 
         builder.setInitialMode(ServiceController.Mode.ACTIVE);
         builder.install();
