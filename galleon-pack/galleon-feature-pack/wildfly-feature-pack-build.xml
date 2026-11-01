@@ -95,6 +95,7 @@
                 <extension>org.wildfly.extension.opentelemetry</extension>
                 <!-- vertx: manual feature spec, not auto-generated -->
                 <extension>org.wildfly.extension.vertx</extension>
+                <extension>org.wildfly.extension.vertx-http</extension>
             </standalone>
             <domain>
                 <extension>org.wildfly.extension.micrometer</extension>

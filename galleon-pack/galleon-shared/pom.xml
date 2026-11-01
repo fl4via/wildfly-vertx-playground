@@ -649,6 +649,16 @@
             <artifactId>wildfly-vertx-latebound-mdc-provider</artifactId>
             <version>${full.maven.version}</version>
         </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-vertx-http-extension</artifactId>
+            <version>${full.maven.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-vertx-http-runtime</artifactId>
+            <version>${full.maven.version}</version>
+        </dependency>
     </dependencies>
 
     <build>

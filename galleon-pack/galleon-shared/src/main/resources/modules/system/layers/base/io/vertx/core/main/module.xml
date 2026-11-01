@@ -12,6 +12,13 @@
 
     <resources>
         <artifact name="${io.vertx:vertx-core}"/>
+        <!-- Bundle netty-codec-compression (WildFly doesn't have it as a module, but HttpServerOptions needs it) -->
+        <artifact name="${io.netty:netty-codec-compression}"/>
+        <!-- Bundle netty-codec-classes-quic (WildFly doesn't have it as a module). Vert.x 5's
+             ConnectionBase does an "instanceof QuicChannel" check for every connection, even
+             plain HTTP/1.1; the JVM must be able to resolve QuicChannel to evaluate it. Only the
+             pure-Java classes jar is needed - no QUIC object is ever created, so no native lib. -->
+        <artifact name="${io.netty:netty-codec-classes-quic}"/>
     </resources>
     <dependencies>
         <module name="io.vertx.core.logging" export="true"/>
@@ -19,6 +26,7 @@
         <module name="com.fasterxml.jackson.core.jackson-databind"/>
         <module name="io.netty.netty-buffer"/>
         <module name="io.netty.netty-codec"/>
+        <module name="io.netty.netty-codec-base"/>
         <module name="io.netty.netty-codec-dns"/>
         <module name="io.netty.netty-codec-http"/>
         <module name="io.netty.netty-codec-http2"/>

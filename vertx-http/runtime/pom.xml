@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>org.wildfly</groupId>
+        <artifactId>wildfly-vertx-http-parent</artifactId>
+        <version>43.0.0.Beta1-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>wildfly-vertx-http-runtime</artifactId>
+    <name>WildFly: Vert.x - HTTP - Runtime</name>
+    <description>WildFly Vert.x HTTP Runtime (HTTP server logic)</description>
+
+    <dependencies>
+        <!-- Core vertx runtime -->
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>wildfly-vertx-runtime</artifactId>
+        </dependency>
+
+        <!-- Vert.x Web -->
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-web</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.vertx</groupId>
+            <artifactId>vertx-web-common</artifactId>
+        </dependency>
+
+        <!-- Jakarta EE APIs -->
+        <dependency>
+            <groupId>jakarta.enterprise</groupId>
+            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>jakarta.interceptor</groupId>
+            <artifactId>jakarta.interceptor-api</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- Logging -->
+        <dependency>
+            <groupId>org.jboss.logging</groupId>
+            <artifactId>jboss-logging</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <excludes>
+                        <!-- AGGRESSIVE PACKAGE-LEVEL EXCLUSIONS -->
+                        <!-- Exclude entire packages with heavy Quarkus framework dependencies -->
+                        <!-- Using exact paths from src/main/java without **/ prefix -->
+
+                        <!-- Security - application-level auth/authz, not HTTP transport -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/security/**</exclude>
+                        <exclude>**/org/wildfly/vertx/http/security/**</exclude>
+
+                        <!-- Management interface - WildFly has its own -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/management/**</exclude>
+
+                        <!-- Dev mode - not production HTTP server -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/devmode/**</exclude>
+
+                        <!-- IDE integration - not HTTP server -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/ide/**</exclude>
+
+                        <!-- WebJar - application library handling -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/webjar/**</exclude>
+
+                        <!-- GraalVM native - POC is JVM only -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/graal/**</exclude>
+
+                        <!-- Access log - references AccessLogConfig -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/attribute/**</exclude>
+
+                        <!-- Filters - reference configs and Quarkus shutdown -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/filters/**</exclude>
+
+                        <!-- CORS - WildFly will handle via subsystem -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/cors/**</exclude>
+
+                        <!-- HTTP Server Options - ALL reference Quarkus configs and TLS -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/options/**</exclude>
+
+                        <!-- Dev mode handlers - static file serving for development -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/handlers/**</exclude>
+
+                        <!-- INDIVIDUAL FILE EXCLUSIONS -->
+
+                        <!-- Files in parent org/wildfly/vertx/http package with Quarkus dependencies -->
+                        <exclude>**/org/wildfly/vertx/http/HttpServer.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/HttpServerRuntimeInfoProvider.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/ManagementInterface.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/XForwardedForSelector.java</exclude>
+
+                        <!-- Files in runtime package with Quarkus dependencies -->
+
+                        <!-- All Config files in root runtime package - use SmallRye @ConfigMapping/@ConfigRoot -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/AccessLogConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/AuthConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/AuthRuntimeConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/BodyConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/CertificateConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/DefaultAuthConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/FilterConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/FormAuthConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/MultiPartConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/PolicyConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/PolicyMappingConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ProxyConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/VertxHttpConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/VertxHttpBuildTimeConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ServerLimitsConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/TrafficShapingConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/HostValidationConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ServerSslConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/StaticResourcesConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/SameSiteCookieConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/HeaderConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/WebsocketServerConfig.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/HttpStaticDirConfig.java</exclude>
+
+                        <!-- Proxy handling - ALL proxy-related files reference ProxyConfig and Quarkus classes -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardingProxyOptions.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardingProxyHandlerFactory.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardedParser.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardedProxyHandler.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardedServerRequestWrapper.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/ForwardedInfo.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/TrustedProxyCheck.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/TrustedProxyCheckPartConverter.java</exclude>
+
+                        <!-- Quarkus Recorders in root runtime package - use @Recorder annotation -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/GeneratedStaticResourcesRecorder.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/StaticResourcesRecorder.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/HostValidationRecorder.java</exclude>
+                        <exclude>**/org/wildfly/vertx/http/runtime/VertxHttpRecorder.java</exclude>
+
+                        <!-- Other Quarkus framework dependencies in root runtime package -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/VertxConfigBuilder.java</exclude>  <!-- SmallRye Config -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/QuarkusErrorHandler.java</exclude> <!-- Quarkus ErrorPageAction -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/CurrentRequestProducer.java</exclude> <!-- Arc CDI producer -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/HttpCertificateUpdateEventListener.java</exclude> <!-- Quarkus TLS -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/HttpCompression.java</exclude> <!-- References excluded enums -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/ManagementInterfaceImpl.java</exclude> <!-- Management interface -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/ResumingRequestWrapper.java</exclude> <!-- References excluded filters -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/VertxInputStream.java</exclude> <!-- Quarkus BlockingOperationControl -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/ExtendedQuarkusVertxHttpMetrics.java</exclude> <!-- Quarkus metrics -->
+                        <exclude>**/org/wildfly/vertx/http/runtime/HostValidationFilter.java</exclude> <!-- Uses HostValidationConfig -->
+                    </excludes>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
