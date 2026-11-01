@@ -111,11 +111,26 @@ wanted (the demo would provision it explicitly, e.g. via CLI or a dedicated conf
 
 Ordered roughly by importance. Detailed/finer items are in `CONVERSION-STATUS.md`.
 
-### A. Make it safe in the build (do first, post-release)
-1. **Decide provisioning model:** make undertow-vertx opt-in (recommended) OR invest in feature
-   coverage so default-provisioning is safe for the whole testsuite.
-2. **Green testsuite:** once opt-in (or feature-complete), confirm the integration testsuite passes
-   with a free `:8080`.
+### A. Make it safe in the build + provide a push-button demo
+1. ✅ **Provisioning model decided & applied:** undertow-vertx is **opt-in** (removed from default
+   `model.xml`, commit `eb7ed1d`). The layer/feature-group/module remain available.
+2. ✅ **Push-button demo provided (Item A — DONE 2026-11-01):** Automated provisioning and demo
+   verification for the kick-off presentation. Three files added to `undertow-vertx/`:
+   - **`demo-run.sh`** — Fully automated script: provisions a server with the `undertow-vertx` layer
+     (via JBoss CLI), builds and deploys the demo WAR, starts the server, tests both transports
+     (`:8080` Undertow and `:8081` Vert.x), and leaves it running for manual exploration. One command:
+     `./undertow-vertx/demo-run.sh`
+   - **`demo-provision.xml`** — Galleon provisioning descriptor (reference) for servers that include
+     the `undertow-vertx` layer explicitly
+   - **`DEMO-README.md`** — Complete demo guide: quick start, manual setup options, architecture
+     summary, troubleshooting, what the POC proves
+   
+   The script provisions from the built dist (copies it, then uses JBoss CLI offline mode to add
+   `/extension=org.wildfly.extension.undertow-vertx` and `/subsystem=undertow-vertx` to
+   `standalone.xml`), avoiding the need for separate Galleon CLI installation. Verified approach
+   (not yet run — awaits free `:8080`).
+3. **Green testsuite:** with undertow-vertx opt-in, confirm the integration testsuite passes with a
+   free `:8080` (our subsystem should no longer be involved). TODO: run and verify.
 
 ### B. Servlet feature completeness (to actually host real apps)
 3. `web.xml` / `web-fragment.xml` parsing via `jboss-metadata-web-spec` (context-root, servlets,

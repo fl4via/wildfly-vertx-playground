@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+
+<!--
+  Galleon provisioning configuration for the undertow-vertx POC demo.
+
+  Provisions a WildFly server with the undertow-vertx layer (opt-in) so that
+  servlet deployments are served on BOTH transports:
+    - WildFly Undertow (XNIO):  http://localhost:8080/<context>
+    - Vert.x (undertow-vertx):  http://localhost:8081/<context>
+
+  Usage:
+    1. Build the project: mvn clean install -DskipTests
+    2. Provision with this config:
+         galleon.sh install wildfly@maven(org.jboss.universe:community-universe):current \
+           --dir=my-wildfly-server --config=undertow-vertx/demo-provision.xml
+       (Or use the demo-run.sh script which automates the entire flow)
+    3. Start the server: my-wildfly-server/bin/standalone.sh
+    4. Deploy the demo WAR (see demo-run.sh for the full sequence)
+-->
+<installation xmlns="urn:jboss:galleon:provisioning:3.0">
+    <feature-pack location="wildfly@maven(org.jboss.universe:community-universe):current">
+        <default-configs inherit="false"/>
+        <packages inherit="false">
+            <!-- Minimal standalone server packages -->
+            <include name="product.conf"/>
+            <include name="docs.licenses.merge"/>
+        </packages>
+    </feature-pack>
+
+    <config model="standalone" name="standalone.xml">
+        <layers>
+            <!-- Core WildFly layers for a minimal servlet container -->
+            <include name="jaxrs-server"/>
+            <!-- The undertow-vertx layer (opt-in; pulls vertx-http + vertx + servlet) -->
+            <include name="undertow-vertx"/>
+        </layers>
+    </config>
+
+    <options>
+        <option name="jboss-maven-dist"/>
+        <option name="jboss-fork-embedded" value="true"/>
+    </options>
+</installation>
