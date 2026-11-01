@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<layer-spec xmlns="urn:jboss:galleon:layer-spec:2.0" name="undertow-vertx">
+    <dependencies>
+        <layer name="vertx-http"/>
+        <!-- Pulls WildFly's servlet stack (undertow + ee): provides WAR structure processing and the
+             annotation index our deployment processor reads. For the POC, WildFly's Undertow serves the
+             WAR on :8080 while undertow-vertx mounts the same servlets on the Vert.x transport (:8081).
+             Replacing WildFly's Undertow entirely (dropping this dependency + a self-contained WAR
+             structure processor) is the Milestone "Undertow 3" goal; see CONVERSION-STATUS backlog. -->
+        <layer name="servlet"/>
+    </dependencies>
+
+    <feature-group name="undertow-vertx"/>
+
+    <packages>
+        <package name="org.wildfly.extension.undertow-vertx"/>
+    </packages>
+
+</layer-spec>

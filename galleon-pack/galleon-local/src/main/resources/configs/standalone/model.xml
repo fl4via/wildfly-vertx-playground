@@ -11,6 +11,7 @@
         <!-- This ensures Galleon writes both to standalone.xml by default -->
         <include name="vertx"/>
         <include name="vertx-http"/>
+        <include name="undertow-vertx"/>
     </layers>
 
     <!-- To enable: add <layers><include name="vertx"/><include name="vertx-http"/></layers> or use CLI -->

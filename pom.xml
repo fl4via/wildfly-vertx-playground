@@ -453,6 +453,7 @@
         <version.io.smallrye.smallrye-stork>2.7.11</version.io.smallrye.smallrye-stork>
         <version.io.smallrye.smallrye-reactive-messaging>4.37.1</version.io.smallrye.smallrye-reactive-messaging>
         <version.io.vertx.vertx>5.1.8</version.io.vertx.vertx>
+        <version.io.quarkus.http>6.0.0.Alpha4</version.io.quarkus.http>
         <version.io.vertx.vertx-kafka-client>5.1.8</version.io.vertx.vertx-kafka-client>
         <version.jakarta.activation.jakarta.activation-api>2.1.4</version.jakarta.activation.jakarta.activation-api>
         <version.jakarta.batch.jakarta.batch-api>2.1.1</version.jakarta.batch.jakarta.batch-api>
@@ -1656,7 +1657,7 @@
                 <module>undertow</module>
                 <module>vertx</module>
                 <module>vertx-http</module>
-                <!-- <module>undertow-vertx</module> -->
+                <module>undertow-vertx</module>
                 <module>webservices</module>
                 <module>web-common</module>
                 <module>xts</module>

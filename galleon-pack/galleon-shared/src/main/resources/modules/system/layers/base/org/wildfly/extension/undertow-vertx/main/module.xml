@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<module xmlns="urn:jboss:module:1.9" name="org.wildfly.extension.undertow-vertx">
+
+    <resources>
+        <!-- Galleon resolves these artifacts from the Maven repository -->
+        <artifact name="${org.wildfly:wildfly-undertow-vertx-extension}"/>
+        <artifact name="${org.wildfly:wildfly-undertow-vertx-runtime}"/>
+        <artifact name="${org.wildfly:wildfly-undertow-vertx-spi}"/>
+
+        <!-- The quarkus-http Undertow-on-Vert.x FORK (io.undertow.* packages). Bundled INSIDE this
+             module so the fork is fully isolated from WildFly's own io.undertow modules (same package
+             namespace, different implementation). The full runtime closure is four jars:
+             http-core (io.undertow.httpcore.*), core (io.undertow.server.*), servlet
+             (io.undertow.servlet.*), vertx-backend (io.undertow.vertx.VertxHttpExchange). -->
+        <artifact name="${io.quarkus.http:quarkus-http-http-core}"/>
+        <artifact name="${io.quarkus.http:quarkus-http-core}"/>
+        <artifact name="${io.quarkus.http:quarkus-http-servlet}"/>
+        <artifact name="${io.quarkus.http:quarkus-http-vertx-backend}"/>
+    </resources>
+
+    <dependencies>
+        <!-- WildFly Core -->
+        <module name="org.jboss.as.controller"/>
+        <module name="org.jboss.as.server"/>
+        <module name="org.jboss.msc"/>
+        <module name="org.jboss.dmr"/>
+        <module name="org.jboss.staxmapper"/>
+        <module name="org.jboss.modules"/>
+
+        <!-- Vert.x HTTP subsystem: provides the shared Vert.x Router / HTTP server AND the bundled
+             vertx-web classes (Router, RoutingContext). Depending on this module guarantees the
+             MSC-injected Router is the IDENTICAL classloader instance this module's code uses
+             (avoids ClassCastException). POC decision; vertx-web becomes its own io.vertx.web module
+             in the extraction milestone. -->
+        <module name="org.wildfly.extension.vertx-http"/>
+
+        <!-- Vert.x Core (HttpServerRequest, Buffer used by the bundled VertxHttpExchange) -->
+        <module name="io.vertx.core"/>
+
+        <!-- Netty used directly by the bundled quarkus-http fork (httpcore BufferAllocator uses
+             io.netty.buffer; core uses netty-codec-http). io.vertx.core does not re-export Netty. -->
+        <module name="io.netty.netty-common"/>
+        <module name="io.netty.netty-buffer"/>
+        <module name="io.netty.netty-transport"/>
+        <module name="io.netty.netty-codec"/>
+        <module name="io.netty.netty-codec-base"/>
+        <module name="io.netty.netty-codec-http"/>
+
+        <!-- Servlet + annotation APIs (quarkus-http-servlet + @WebServlet scanning) -->
+        <module name="jakarta.servlet.api"/>
+        <module name="jakarta.annotation.api"/>
+
+        <!-- Jandex (annotation index access in the deployment processor) -->
+        <module name="io.smallrye.jandex"/>
+
+        <!-- Logging -->
+        <module name="org.jboss.logging"/>
+
+        <!-- JBoss Threads (worker executor types) -->
+        <module name="org.jboss.threads"/>
+
+        <!-- sun.misc.Unsafe, used by the bundled quarkus-http servlet writer (ServletPrintWriterDelegate) -->
+        <module name="jdk.unsupported"/>
+    </dependencies>
+</module>
