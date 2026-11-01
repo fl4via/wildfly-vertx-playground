@@ -659,6 +659,23 @@
             <artifactId>wildfly-vertx-http-runtime</artifactId>
             <version>${full.maven.version}</version>
         </dependency>
+
+        <!-- undertow-vertx servlet bridge -->
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-undertow-vertx-extension</artifactId>
+            <version>${full.maven.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-undertow-vertx-runtime</artifactId>
+            <version>${full.maven.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>${full.maven.groupId}</groupId>
+            <artifactId>wildfly-undertow-vertx-spi</artifactId>
+            <version>${full.maven.version}</version>
+        </dependency>
     </dependencies>
 
     <build>
