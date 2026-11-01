@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  ~ Copyright The WildFly Authors
+  ~ SPDX-License-Identifier: Apache-2.0
+  -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           xmlns="urn:wildfly:undertow-vertx:1.0"
+           targetNamespace="urn:wildfly:undertow-vertx:1.0"
+           elementFormDefault="qualified"
+           attributeFormDefault="unqualified"
+           version="1.0">
+
+    <!-- The undertow-vertx subsystem serves Jakarta Servlet deployments on the Vert.x HTTP transport. -->
+    <xs:element name="subsystem" type="subsystemType"/>
+
+    <xs:complexType name="subsystemType">
+        <xs:annotation>
+            <xs:documentation>
+                Root element for the undertow-vertx subsystem. The subsystem currently has no
+                configuration attributes; its presence enables the servlet-on-Vert.x deployment bridge.
+            </xs:documentation>
+        </xs:annotation>
+    </xs:complexType>
+
+</xs:schema>
