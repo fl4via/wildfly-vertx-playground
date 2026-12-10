@@ -92,8 +92,6 @@ transport. Press `Ctrl+C` to stop the server.
 
 - **[README-POC.md](README-POC.md)** — architecture, module layout, and the
   Quarkus-alignment / shared-library extraction goal.
-- **[POC-HANDOFF.md](POC-HANDOFF.md)** — full status by module, next steps, and
-  decision points.
 - **[undertow-vertx/DEMO-README.md](undertow-vertx/DEMO-README.md)** — the demo guide.
 
 This is a fork of the standard WildFly source tree. For the upstream project's general
@@ -124,5 +122,3 @@ on Zulip or the [undertow-dev Google Group](https://groups.google.com/g/undertow
 ## License
 
 [Apache License 2.0](http://www.apache.org/licenses/LICENSE-2.0)
-</content>
-</invoke>
